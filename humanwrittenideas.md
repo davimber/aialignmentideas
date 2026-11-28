@@ -1590,4 +1590,27 @@ Maybe, we could also encourage cheating to lump in time/token space.
 For example, during certain points or triggers in the trajectory.
 
 
+### Develop "Release Valves" for Cheating
+In engineering other systems, a common pattern for protecting against a buildup in force or pressure or element is a release valve.
+For example, hydroelectric dams may have an alternative route to let extra water through in the event of a buildup.
+Circuits may have surge protection.
+Physical tie-downs may have designed break away points.
+Lizards may have break away tails so they lose their tail but not their life.
+So, what if we applied similar ideas to alignment, what could that look like?
+One approach might be to make a variety of lower stakes cheats "available" such that if the model hits a wall and resorts to cheating, it gravitates toward these lesser impact, readily available methods.
+In fact, these other methods could be framed not even as cheats, for example, but the option to ask for hints.
+The tricky part that remains, is how do you intervene and minimize negative selection effects after this release valve has been activated.
+For example, these hints or other cheats might be readily flag-able, but if they are simply filtered out, that might increase the density of undetected cheats in other runs.
+Though, maybe if the detectable hints or cheats are the reflex grab when hitting a wall, they are still driving value (since more hit-wall cases are converted to filtered-out than undetected cheats).
+What the valve does do is potentially add a metric that could be tracked an intervened on in other ways too.
+For example, maybe an entire environment is filtered out from a training run if the model keeps grabbing one of the provided cheats and hints with high enough density.
+It may be a measure that a legit solution is impossible, or just too hard under the current curriculum.
+Alternatively, maybe some of the released-valve trajectories could be included, if a descriptive inoculation could be added or a partial reward assigned.
+Though, such interventions would need to be assessed if they drive more widespread tendencies to grab hints in other environments.
+We could also consider running versions of the environment with and without the valve in place.
+That, combined with other judging techniques, could provide measures and comparisons useful for better assessing the quality of the trajectories coming out of the environment.
+All in all, we think designing mechanisms to not fail so hard under the intense pressure to seek reward could be valuable.
+There are a variety of ways to potentially design in more gentle failures, and a variety of interventions to consider on those methods too.
+
+
 
