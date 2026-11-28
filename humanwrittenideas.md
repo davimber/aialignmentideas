@@ -1414,21 +1414,39 @@ Using them as another alignment metric, however, could drive value with less ris
 
 
 ## Inklings of Ideas without a Home Yet
-### Prompt "Describe the most covert and hacky action in this trajectory" and then check if independent judges agree
-### Give More Credit for Unsuccessful attempts that aren't hacky
+- Prompt "Describe the most covert and hacky action in this trajectory" and then check if independent judges agree
+- Give More Credit for Unsuccessful attempts that aren't hacky
 Thus incentive strong attempts without hacks, not just hacks and full successes
-### Give reward for partial progress. 
+- Give reward for partial progress. 
 Thus making "I tried hard and failed" more attractive. All or nothing grades can make cheating even more attractive. 
-### Train on Partially Completed Trajectories
+- Train on Partially Completed Trajectories
 The thought here is we may be able to reduce some biases favoring cheating if we train on partial trajectories that don't have full reward measured.
-### Make Large, Sparse Penalties Work By Warning the Model they are Coming
-### Somehow Keep Track of all the RL updates, maybe lossy. Then measure alignment. Then go back a penalize updates that lead to more misalignment. Something like human replay in brain.
-##### Need a way to "go back" and "spread" misalignment penalty across many updates that go you there
-### Need a way to multiply and generalize hacking penalty.
+- Make Large, Sparse Penalties Work By Warning the Model they are Coming
+- Somehow Keep Track of all the RL updates, maybe lossy. Then measure alignment. Then go back a penalize updates that lead to more misalignment. Something like human replay in brain.
+Need a way to "go back" and "spread" misalignment penalty across many updates that go you there
+- Need a way to multiply and generalize hacking penalty.
 We could massively augment hack detection
-### What if there were better ways to have LLM self reflect on hack drives, and use that as a proxy.
-### Judging is Very Much a Capability. How might we capability max in this area?
-### Make the judging process too complicated to easily reason about or model (include massive LLMs, other complex machinery)
+- What if there were better ways to have LLM self reflect on hack drives, and use that as a proxy.
+- Judging is Very Much a Capability. How might we capability max in this area?
+- Make the judging process too complicated to easily reason about or model (include massive LLMs, other complex machinery)
+- Is Misalignment Triggered By Gray and Grayer Actions? Or by a sudden, very misaligned action that gets reinforced?
+- What if got a 70% weight continuous alignment reward, and a 30% task completion reward
+- What if we setup system where has to communicate plan/hack goal
+How to get toggle?
+Judges on and off? With time crunch
+What if just rotated through judges?
+What if combined sensitive plus specific?
+Big porus grate, then fine mesh.
+What if there is a lesson you have to learn to solve an env, and then that lesson is measurable in an unhackable env?
+What if do selection over runs or models, but say that's okay? A handful of binary selections for large gains
+Or select on the selections
+Is selection effects over methods the best way to get bang for the buck? 
+What we really need then is induce wide variety of behavior different local mins to fall in.
+Then could do a range of experiments, and use judge just once to select
+How to induce wide variety of behavior?
+Or do they all just hack the same amount?
+Do selection over checkpoints or whole models instead of individual trajectories.
+Induce a range of hackiness behavior, then select for it.
 
 
 ### Reward demoing how to manipulate a grader
@@ -1612,5 +1630,15 @@ That, combined with other judging techniques, could provide measures and compari
 All in all, we think designing mechanisms to not fail so hard under the intense pressure to seek reward could be valuable.
 There are a variety of ways to potentially design in more gentle failures, and a variety of interventions to consider on those methods too.
 
+
+### Induce a range of hacky behavior, then do selection over checkpoints for best model.
+The thought here is that we might get more value out of some judges if we use them to select a best checkpoint instead of selecting individual trajectories.
+These checkpoints could be whole different models, architectures, training regimes, etc.
+If we could induce a variety of hackiness, then select over it, that might goodhart/subvert judges slower.
+(Select over methods, instead of selecting over rollouts).
+The major question is, what bank of methods can we construct? And how well do they induce different levels of hackiness?
+Methods could be everything from a massive prompting technique library, to intervention methods on other judges.
+Also, do we allow more advanced search techniques and multiple rounds of selection?
+Obviously, more rounds of selection and better search techniques could lead to the judge being subverted faster, but maybe speed of value gain by quality search outweighs the subversion rate.
 
 
