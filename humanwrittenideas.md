@@ -1447,6 +1447,16 @@ How to induce wide variety of behavior?
 Or do they all just hack the same amount?
 Do selection over checkpoints or whole models instead of individual trajectories.
 Induce a range of hackiness behavior, then select for it.
+What ideas from other areas of engineering could we take inspiration from?
+Release valves is a good example. Surge protection.
+Redundancy, defense in depth, progressive filter sizes.
+Digital signal processing techniques. Online filters.
+Do work in the sun, but put on sunscreen. Or put on sunglasses.
+Wear coats to keep off the chill.
+Use windshields to protect from elements and animals.
+What if we make toy problems, but make cheats available and attractive? Like a length penalty plus an easy cheat. And use it as a held out set.
+Could monitor rare tokens too, to see how often takes the cheat.
+Or do experiments to measure how quickly and why cheating starts to occur. And best prevention methods.
 
 
 ### Reward demoing how to manipulate a grader
