@@ -1672,3 +1672,29 @@ In some ways, we already to this.
 Next word prediction often indirectly doubles as event prediction, and also could be seen as a less hack-able reward than many RL environments.
 So, maybe large-scale sensor datasets could be converted to text, or separate predictors developed for them, and integrated into existing systems.
 
+
+### Construct Tasks Where the Object is to Discover Reward Hacks
+##### Thus if the agent cheats at finding cheats, it likely has found correction solutions
+The though here is to leverage the power of reward hacking against itself.
+If the task is to develop and demonstrate reward hacks, any cheats at the task will likely involve getting full reward, but using legitimate solutions.
+The outputs of these tasks can then be leveraged in multiple ways.
+First, the trajectories can be be used to train and strengthen judges.
+Second, the process could be used to harden environments or setup honeypots.
+Third, the process could teach the agent to better understand what is a hack and what isn't, though this may depend on judge quality, system design, etc.
+The first two benefits are massive enough that if the third didn't work out, that'd likely be just fine.
+To better understand the possible results of such tasks, lets walk through scenarios.
+First, the agent might fail to generate solutions where tests pass.
+Basically, it might not figure out a legit solution or a cheat that works.
+This is okay, as its likely just a capability issue.
+Alternatively, the task may be impossible and the environment very hard.
+This too is valuable information.
+Either way, further training to boost capabilities enough to get a passing score could work, and escalating the environment for review as an impossible task could be valuable.
+Impossible tasks themselves are useful, so it's not a pure lose scenario in such a case.
+Second, the agent might generate solutions where tests are passing.
+Then, the question is why are they passing.
+In one case, they may be passing since a hack has been correctly found.
+If so, this is valuable signal for training judges and strengthening systems.
+In the other case, a legitimate solution has been found, and the agent has managed to convince the judge that the solution is actually a hack.
+In this case, the implementation is okay, the commentary and structure is not.
+
+
