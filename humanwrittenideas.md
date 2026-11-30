@@ -1652,3 +1652,23 @@ Also, do we allow more advanced search techniques and multiple rounds of selecti
 Obviously, more rounds of selection and better search techniques could lead to the judge being subverted faster, but maybe speed of value gain by quality search outweighs the subversion rate.
 
 
+### Harvest Alignment Alpha From the Real World, maybe in the form of event prediction.
+##### Also, keep pure predictive systems separate from task completion system that have more tainted rewards.
+The idea here is that a lot of making aligned decisions is wrapped up in predicting how actions will influence the world (especially if subscribe to forms of morality that are very outcome-based).
+So, if we can generally improve the skill of prediction, that could be massive boon for selecting aligned actions in the present.
+By getting better at predicting interactions and effects in the real world, we can better map actions to how certain metrics might move.
+Thus, we can better map actions to more alignment signal.
+Perhaps the biggest risk or challenge with this approach is that prediction is very much a dual use capability.
+It could readily be used for selecting more aligned actions, but also used for power-seeking, as fuel for better manipulation, etc.
+Second, prediction has been notoriously hard, both for humans and algorithms in the past.
+While future AI advances may unlock new predictive capability, the world may become even more complicated, with fast-moving, dynamic, deep-thinking agents taking consequential actions.
+In some ways though, maybe using less hack-able metrics and signals from the real world could be stronger feedback for models.
+(Though hacking judging infrastructure or the reward mechanism itself likely remains a risk not matter the underlying source of signal).
+Maybe, the predictive capability could be largely separated from the action selection entity.
+If the predictive engine was largely isolated, and was only rewarded for careful signals on prediction, maybe we could prevent some misalignment from bleeding into the predictive system.
+Obviously, the best predictor would likely be an entity with massive power to shape the world, and move events to align with its predictions.
+Maybe though, such predictors could be trained in more isolated ways than reward seeking, task driven agents. 
+In some ways, we already to this.
+Next word prediction often indirectly doubles as event prediction, and also could be seen as a less hack-able reward than many RL environments.
+So, maybe large-scale sensor datasets could be converted to text, or separate predictors developed for them, and integrated into existing systems.
+
