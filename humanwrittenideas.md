@@ -1698,3 +1698,18 @@ In the other case, a legitimate solution has been found, and the agent has manag
 In this case, the implementation is okay, the commentary and structure is not.
 
 
+### Bring Steering to Token Sampling. Train Judge to Predict Alignment Probability for Every Token.
+The thought here is that another way to intervene with a judge could be at token selection time.
+If we were able to produce an alignment probability for every token, we could combine that with the likelihood probabilities in a wide variety of ways to potentially produce more (or less) aligned outputs.
+The less aligned outputs could be used for testing other judges, developing training datasets, understanding a model's weaknesses, etc.
+The more aligned outputs could potentially be used as is, for deployment (though it would have to be evaluated in other dimensions of capability too).
+So, how might we produce both a likelihood probability and an alignment probability for each possible token?
+And then how to combine them to select for some scheme of alignment + probability?
+There are a variety of ways to produce the alignment probabilities.
+We could have a separate LLM trained to produce them, or have the original model trained to produce a 2xn_vocab instead of 1xn_vocab.
+The labels to train this could be developed a few different ways.
+We could simply prompt a powerful model to give alignment probabilities for each token (could be one at a time, or all at once).
+Probes or other classifiers built on top of human labels could be used, or go back to the source and leverage human labels (or synthetically generated labels).
+Then, for combining the probabilities, we could develop schemes that trade off alignment for likelihood however desired.
+This could be some thresholds, combined with relative weights, or any variety of approaches.
+Maybe, we only intervene on some of the tokens, and the rest are to be sampled using pure likelihood.
