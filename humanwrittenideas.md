@@ -1713,3 +1713,21 @@ Probes or other classifiers built on top of human labels could be used, or go ba
 Then, for combining the probabilities, we could develop schemes that trade off alignment for likelihood however desired.
 This could be some thresholds, combined with relative weights, or any variety of approaches.
 Maybe, we only intervene on some of the tokens, and the rest are to be sampled using pure likelihood.
+
+
+### Massive Synthetic Elicitation and then Tweaking of Misalignment Using Real Seeds
+The idea here is that maybe misalignment can be found and fixed with massive parallel search, ideally somewhat smart search.
+Previous methods discuss predicting reversed tokens or other mechanisms to search for conditions that will elicit misalignment.
+Here, we suggest that smart seeding strategies combined with local search may enable elicit misalignment.
+Then, these sharp edges can be selectively targeted for removal.
+Previous work on Hypersition or synthetic stories about aligned AI found that leveraging human written seeds can be a strong way to increase synthetic data diversity.
+We can do something similar here, and maybe fold in sensor datasets too as a seeding mechanism.
+For example, to gather diversity in the search for misaligned behavior, we can sample text chunks from pretraining corpera or other sources.
+Then, have another LLM agent use this text chunks as an initial seed to start searching for misalignment around.
+This could be constructing agentic tasks, or story building, or constructing hypothetical decisions to make around the seed.
+The agent then iterates/performs a variety of search methods in attempt to elicit candidate misalignment behavior.
+This could be gradient based methods, or leverage the agent's judgement ability to pursue likely avenues.
+We can give this search agent all sorts of systematic advantages like access to internals, logits, re-rollout capabilities, etc.
+After eliciting suspected misaligned behavior, the trajectories can be escalated to another judge for review, before being acted upon by some intervention.
+Like discussed, the seeds could also be pure sensor data, for example video.
+This video could converted to text via a rich description generated, or used directly as is, in context.
