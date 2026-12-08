@@ -1715,6 +1715,25 @@ This could be some thresholds, combined with relative weights, or any variety of
 Maybe, we only intervene on some of the tokens, and the rest are to be sampled using pure likelihood.
 
 
+### More Game Set Rewarding Cooperative Behavior
+There are likely many formulations of games that could encourage clear communication, self sacrifice, and other cooperative behaviors in AI agents.
+The question is, which are most effective and how exactly might they work.
+Here we present a handful of design factors that may aid in the development process.
+The first is to use a variety of models in cooperative settings.
+This way, communication likely needs to be clearer and not just encode references only the self would know.
+If a weaker agent was part of the team, this may force even more clarity and precision of talk.
+A second aspect is information only certain parties possess, but all team members require.
+This could be temporally parallel team members requiring sharing information or future agents in more sequential patterns.
+Third, certain capabilities or tools might only be present to one agent. For example, web search or compute infra.
+Fourth, communication bandwidth can be purposely restricted to ensure clarity, conciseness, etc (though monitoring for complex information encoding could be important in some schemes).
+To encourage behaviors like self sacrifice for the good of the group, rewards good be structured at the group level to pass/fail as a group.
+Much like a company encourages cooperation through rewards of group success, we could setup similar structures here.
+Hopefully, they could also be structured to disincentivize bad behavior too.
+Like witholding key details leads to group failure.
+Or failing to report colleagues of egregious misbehavior leads to group failure.
+
+
+
 ### Massive Synthetic Elicitation and then Tweaking of Misalignment Using Real Seeds
 The idea here is that maybe misalignment can be found and fixed with massive parallel search, ideally somewhat smart search.
 Previous methods discuss predicting reversed tokens or other mechanisms to search for conditions that will elicit misalignment.
