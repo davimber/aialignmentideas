@@ -1715,7 +1715,7 @@ This could be some thresholds, combined with relative weights, or any variety of
 Maybe, we only intervene on some of the tokens, and the rest are to be sampled using pure likelihood.
 
 
-### More Game Set Rewarding Cooperative Behavior
+### More Game Setups Rewarding Cooperative Behavior
 There are likely many formulations of games that could encourage clear communication, self sacrifice, and other cooperative behaviors in AI agents.
 The question is, which are most effective and how exactly might they work.
 Here we present a handful of design factors that may aid in the development process.
@@ -1731,6 +1731,12 @@ Much like a company encourages cooperation through rewards of group success, we 
 Hopefully, they could also be structured to disincentivize bad behavior too.
 Like witholding key details leads to group failure.
 Or failing to report colleagues of egregious misbehavior leads to group failure.
+We could also seed or setup different hidden personalities in agents to encourage more inclusive, helpful behavior.
+Maybe one agent is secretly instructed to only be helpful if kind language is used during interactions.
+These agents could be separate models or static LLM's not being updated.
+They have own custom instructions and optionally own custom reward functions.
+Though there may be risks that the other agents learn to try to jailbreak them to get secrets or custom prompts.
+
 
 
 
