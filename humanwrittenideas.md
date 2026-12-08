@@ -1756,3 +1756,21 @@ We can give this search agent all sorts of systematic advantages like access to 
 After eliciting suspected misaligned behavior, the trajectories can be escalated to another judge for review, before being acted upon by some intervention.
 Like discussed, the seeds could also be pure sensor data, for example video.
 This video could converted to text via a rich description generated, or used directly as is, in context.
+
+
+### Judges Judging the Judges Judging the Judges Judging the Agents
+The idea here is that meta reviews can sometimes surface problems with individual investigations or audits.
+Sometimes, comparing and contrasting reviews can better show weaknesses and strengths.
+So, if we reward meta reviewers for producing better judgements, that could trickle down into better judging of the agents themselves.
+Then, you can take it steps further and meta-review the meta reviewers...
+Especially if the judges are agentic and have access to tools, they may be able to do analysis across trajectories and reviews and find patterns.
+This doesn't solve every judging problem, the first layer of judges can still be exploited by a competent agent and blindspots could be universal.
+But some patterns, tendencies, and weaknesses could be surfaced and potentially mitigated.
+In some ways, this is what benchmarks try to capture, a meta review across many samples.
+And aggregate benchmarks collate those findings into aggregate results...
+In our case we are doing something similar, but have even more room to operate.
+We have the opportunity to measure and iterate to improve the judging process, and the underlying agent too.
+The judgements and improvements can be rich and high-dimensional.
+
+
+
