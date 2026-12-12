@@ -1738,8 +1738,6 @@ They have own custom instructions and optionally own custom reward functions.
 Though there may be risks that the other agents learn to try to jailbreak them to get secrets or custom prompts.
 
 
-
-
 ### Massive Synthetic Elicitation and then Tweaking of Misalignment Using Real Seeds
 The idea here is that maybe misalignment can be found and fixed with massive parallel search, ideally somewhat smart search.
 Previous methods discuss predicting reversed tokens or other mechanisms to search for conditions that will elicit misalignment.
@@ -1771,6 +1769,42 @@ And aggregate benchmarks collate those findings into aggregate results...
 In our case we are doing something similar, but have even more room to operate.
 We have the opportunity to measure and iterate to improve the judging process, and the underlying agent too.
 The judgements and improvements can be rich and high-dimensional.
+
+
+### Massive Unsupervised Learning, Clustering over Thousands of Trajectories
+The thought here is that we might be able to learn interesting things with a large bolus of trajectories without labels.
+Clustering might find patterns that didn't surface with other judging techniques or metadata extraction methods.
+We have the opportunity to do this at significant scale, both in the number of trajectories used and the number of features examined.
+Features could be harvested in many ways from multiple sources.
+They could be specific internal activations, probes, j-space, logits, grades, COT...
+Then, an investigative agent might be able to dig into the data and find patterns.
+If so, some of these patterns could potentially be operationalized into alignment interventions.
+Maybe it results in a filter to remove some trajectories.
+Maybe it results in a change of grade.
+Or it could lead to targeted SFT, unique inoculations, or specific changes to network weights.
+
+
+### Utilize All Sorts of Artifacts for Alignment Coverage
+The idea here is that by training all sorts of unique organisms and model artifacts, we could significantly expand the coverage and range of thought processes in our system.
+These organisms could be used in a variety of ways, a simple application would be as ensembles of judges.
+It might be much harder to find a universal jailbreak or blindspots in a system comprised of many unique minds.
+Ideally these organisms are very orthogonal from eachother.
+Highly different training data mixtures might accomplish some of this, but completely different architectures and training paradigms could provide additional uniqueness.
+Prompting and elicitation, while maybe the thinnest layer of difference, could drive some value.
+Some of these organisms could be extremely aggressive reward seekers (which we could leverage to our advantage).
+Others might have little or no RL, and be closer to base models.
+Some could be trained purely on synthetic alignment data, others just on code.
+
+
+### Stabilize Bootstrapping from Self Grading
+This is already done to some degree with LLM or agent as a judge.
+The thought is if we could stabilize or extend the process, maybe it could continue to scale with capability.
+If self judging for alignment could be stabilized over multiple capability levels, this could be exceptionally valuable.
+So, the question is, how do we making bootstrapping work?
+How can we stabilize self grading like this?
+One of the main degeneracy to avoid is reinforcing self-dillusions.
+Also, ensuring the model isn't blind to its own tricks.
+This might be accomplished by giving the grading aspect AsymmetricAdvantages to the generation aspect.
 
 
 
