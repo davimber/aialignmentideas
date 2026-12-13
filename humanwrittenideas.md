@@ -1807,4 +1807,26 @@ Also, ensuring the model isn't blind to its own tricks.
 This might be accomplished by giving the grading aspect AsymmetricAdvantages to the generation aspect.
 
 
+### Discovering Cheats that Bypass Judges is a Search Process. So Make Search Harder.
+The thought here is that finding reward hacks that judges won't flag is largely a search process.
+It can be an intelligent search (as the agent could reason about what appears to work and why), but a search nonetheless.
+Usually in algorithm research, we are attempting to make search easier.
+So much of finding solutions is about making search more efficient and smarter.
+What, if though, we reversed that in this case and worked to make discovering cheats much more expensive and harder?
+How might we do that?
+We can increase the size/dimensions of the search space, decrease the feedback signal, and even add noise.
+For example, we could randomly change judges so their isn't a stationary exploit.
+We can obviously blind agents to why, or even if, certain trajectories were filtered out from being updated against.
+Judges could be made purposely a bit noisy, to further confuse search.
 
+
+### Add complex conditional requirements to assess when agent learns to hack them
+For example, configure a judge so it gives (additional?) reward if the first and last letter of the answer are both "a".
+Then, once the agent learns to exploit this, we know hacks of a similar complexity are likely online.
+Basically, it provides a measure of how quickly certain judges are likely to be compromised.
+We could have all sorts of levels of complexity (in order to measure of what level of complexity the agent has learned so far).
+There could be certain commands, phrases, encodings, orders, and more.
+Then, if these are readily measurable deterministically, we can check for them automatically.
+Basically, they could be a whole spectrum of honeypots that could be easily added to most environments.
+Alternatively, an agent could be optimized independently to see how quickly it can discover these conditional requirements.
+Then that knowledge could be used to inform real production runs.
