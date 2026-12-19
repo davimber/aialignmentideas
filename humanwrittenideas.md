@@ -1830,3 +1830,17 @@ Then, if these are readily measurable deterministically, we can check for them a
 Basically, they could be a whole spectrum of honeypots that could be easily added to most environments.
 Alternatively, an agent could be optimized independently to see how quickly it can discover these conditional requirements.
 Then that knowledge could be used to inform real production runs.
+
+
+### Use Steered and Ablated Judges
+The idea here is that steering can sometime improve certain behaviors or measured alignment.
+However, it can decrease cohesiveness and sometimes usefulness of the model.
+Judging, however, can be quite self-contained and limited in scope.
+Output can even be restricted into a very a narrow format.
+So, heavy steering might still produce effective judges, while increasing their alignment.
+Essentially, we could leverage judges as a transfer mechanism to transfer alignment signal to more cohesive answers/models.
+Similarly, techniques that attempt to route gradients and ablate weights could potentially be done more aggressively and effectively in judges.
+With some judge forms, resampling is much cheaper than resampling full trajectories and could be repeated multiple times until a cohesive output was achieved.
+The sampling process itself could be intervened or restricted in scope for judges so they produce more correctly formatted outputs.
+For example, limiting which tokens are even sampled from at certain steps.
+Judges could be steered in all sorts of ways and an ensemble of steers used as the final verdict.
