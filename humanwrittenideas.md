@@ -1854,3 +1854,19 @@ By factoring in many branch points and judges, we could potentially rule out som
 Branches that share a lot of common trunk should be highly more likely to have the same or similar judgments.
 The rollout method could optionally change branch to branch, everything from a different model to different sampling scheme or steering.
 
+
+### Lawyer, Lawyer, Jury
+The idea here is to borrow and extend some ideas from the legal domain.
+By specifically assigning certain agents to be lawyers or make an aggressive, convincing case for each side of a judgment, we might elicit some findings not otherwise surfaced.
+By allowing them to go back and forth, we could also reveal strengths and weaknesses of evidence potentially.
+Then, by giving the full arguments to a jury or ensemble, we may get better verdicts.
+This could help formalize a mental trick humans use all the time.
+Namely, work out each argument or side in detail.
+This has the added benefit of the work-out step being less biased by an early judgement or hunch.
+Each lawyer agent can single-mindedly pursue the most promising evidence and argument for their side of the case.
+We could also do some interesting design choices like give one agent more or less abilities.
+This could be a more capable model, more tokens, better tools, etc.
+Maybe the agent attempting to prove misalignment is advantaged to better bias flagging misalignment.
+Each lawyer could be a special elicitation or even finetune to get quality arguments from each side.
+
+
