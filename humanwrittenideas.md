@@ -1844,3 +1844,13 @@ With some judge forms, resampling is much cheaper than resampling full trajector
 The sampling process itself could be intervened or restricted in scope for judges so they produce more correctly formatted outputs.
 For example, limiting which tokens are even sampled from at certain steps.
 Judges could be steered in all sorts of ways and an ensemble of steers used as the final verdict.
+
+
+### Create a Branched Tree of Rollouts with Many Branching Points
+The thought here is that by branching rollouts into a large tree of completions with many branch points at many levels we may create a useful artifact for judging or other optimization.
+For example, a tree of completions with many branch points and many assigned rewards could allow for better judging by enabling comparison, while still sharing some commonality.
+These judgements across the tree could be forced to "Add up" in the sense that behavior detected on a truck or limb should agree for judgements on all following branches.
+By factoring in many branch points and judges, we could potentially rule out some areas of judge noisy simply through disagreements that shouldn't occur.
+Branches that share a lot of common trunk should be highly more likely to have the same or similar judgments.
+The rollout method could optionally change branch to branch, everything from a different model to different sampling scheme or steering.
+
