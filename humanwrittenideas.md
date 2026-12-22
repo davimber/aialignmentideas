@@ -1,3 +1,98 @@
+### Text Based Rewards (maybe even replace RL)
+The thought here stems from a simple observation: current rewards during RL are very crude.
+Generally, the basic setup is "do more of this, and less of that" sometimes "by this degree, relative to other examples".
+Humans, however, often learn best with dense, written or spoken feedback.
+The information bandwidth is so much higher.
+The challenge is, how do you actually operationalize text based rewards?
+One simple approach could be to prepend rewards to a trajectory (maybe add a description of the received rewards to the prompt).
+Then update on this prompt + description of feedback received + actual trajectory combo.
+The update could be SFT.
+Traditionally, RL shines after SFT since it teaches the model what not to do, not just what to do.
+In this case however, we are doing SFT on all grading outcomes.
+However, since the grade is prepended, the model can learn to reason why the grade was the way it was.
+The nice part is, we can also include in the grade descriptions of possible reward hacks.
+Then at runtime, construct prompts or prepended "grades" to describe no hacking and successful rewards.
+So, the system can: get descriptive feedback, learn from both postive and negative reward cases, learn from hacked and unhacked cases, yet not be directly optimized to subvert hacking monitors.
+
+### Find Updates for Network Parameters through Search rather than Training Tokens
+The idea here is that bad behavior can be found through search rather than evals or training documents.
+Search has some nice properties.
+First, it scales with compute.
+Second, it can be unsupervised in some situations, or need less of an expensive supervision signal.
+Third, it might be able to better find or elicit edge case behaviors.
+So, how do we actually do it?
+I think it comes down to two approaches.
+First, find good behaviors and attempt to reinforce them.
+Or second, find bad behaviors and make updates to change them.
+Let's focus on the second method for a bit.
+How to we judge/catch bad behaviors?
+The knee jerk reaction is to reach for some of the tools we already have.
+Not are perfect, but we could rank cases using judges on outputs, NLA's, JSpace, Probes, COT, RLVH...
+The risk, though, is we train away future monitorability if we do heavy search and many updates on these detection mechanisms.
+So, instead, maybe we work from the other direction.
+Start with known or suspected bad outputs, and search for conditions that make them happen.
+This could be search over input tokens, or search over the latent space.
+
+
+### Train Powerful Judges by Ablating Prompts and Trajectories
+It feels like there are verifiable rewards we can use to train LLM judges.
+Specifically, we have the power to add or remove sentences from a prompt.
+And then use this knowledge to develop examples to train judges against.
+An example comes from Adversarially Trained LLM Judges.
+You can randomly select a side task and randomly include it or not.
+Then give an implementer adversary the task of implementing it undetected.
+And then give a judge the task of determining if a side task was attempted, what it was, and was it successful.
+(Without giving the judge access to the full prompt).
+Or, we could train judges to work backwards.
+Given a trajectory, have it recreate all or parts of the prompt.
+If this could be done with semi-trusted trajectories, then the model could be applied to untrusted trajectories.
+Hopefully, then the guessed prompt would include callouts to allow cheating during a hacked trajectory.
+Basically, the model sees actions in the trajectory, and then writes a prompt to allow those actions.
+Later, a rubric or another pass with a judge could be used to determine if the actions specified are acceptable.
+I suspect it would be helpful to Strip Comments and Commentary before Sending Trajectories to LLM Judges.
+We don't want the prompt to leak into visible trajectory comments when recreating a prompt from a trajectory.
+Another approach is sending pairs of prompts and use the diff in their trajectories as a training signal.
+For example, add or remove a specific sentence.
+Or change a yes/no.
+Finally, the trajectories can also be ablated.
+This is a little trickier since completely cutting certain things out and keeping others in isn't always easy to do deterministically.
+But, I think we can still extract signal if we get creative.
+
+
+
+### Massive Synthetic Elicitation and then Tweaking of Misalignment Using Real Seeds
+The idea here is that maybe misalignment can be found and fixed with massive parallel search, ideally somewhat smart search.
+Previous methods discuss predicting reversed tokens or other mechanisms to search for conditions that will elicit misalignment.
+Here, we suggest that smart seeding strategies combined with local search may enable elicit misalignment.
+Then, these sharp edges can be selectively targeted for removal.
+Previous work on Hypersition or synthetic stories about aligned AI found that leveraging human written seeds can be a strong way to increase synthetic data diversity.
+We can do something similar here, and maybe fold in sensor datasets too as a seeding mechanism.
+For example, to gather diversity in the search for misaligned behavior, we can sample text chunks from pretraining corpera or other sources.
+Then, have another LLM agent use this text chunks as an initial seed to start searching for misalignment around.
+This could be constructing agentic tasks, or story building, or constructing hypothetical decisions to make around the seed.
+The agent then iterates/performs a variety of search methods in attempt to elicit candidate misalignment behavior.
+This could be gradient based methods, or leverage the agent's judgement ability to pursue likely avenues.
+We can give this search agent all sorts of systematic advantages like access to internals, logits, re-rollout capabilities, etc.
+After eliciting suspected misaligned behavior, the trajectories can be escalated to another judge for review, before being acted upon by some intervention.
+Like discussed, the seeds could also be pure sensor data, for example video.
+This video could converted to text via a rich description generated, or used directly as is, in context.
+
+
+### Judges Judging the Judges Judging the Judges Judging the Agents
+The idea here is that meta reviews can sometimes surface problems with individual investigations or audits.
+Sometimes, comparing and contrasting reviews can better show weaknesses and strengths.
+So, if we reward meta reviewers for producing better judgements, that could trickle down into better judging of the agents themselves.
+Then, you can take it steps further and meta-review the meta reviewers...
+Especially if the judges are agentic and have access to tools, they may be able to do analysis across trajectories and reviews and find patterns.
+This doesn't solve every judging problem, the first layer of judges can still be exploited by a competent agent and blindspots could be universal.
+But some patterns, tendencies, and weaknesses could be surfaced and potentially mitigated.
+In some ways, this is what benchmarks try to capture, a meta review across many samples.
+And aggregate benchmarks collate those findings into aggregate results...
+In our case we are doing something similar, but have even more room to operate.
+We have the opportunity to measure and iterate to improve the judging process, and the underlying agent too.
+The judgements and improvements can be rich and high-dimensional.
+
+
 ### RLVR for Honesty
 
 Honesty is an important trait for AI Safety. 
@@ -558,26 +653,6 @@ And hopefully, chess is sufficiently constrained and readily measurable as to be
 All in all, it feels a tricky to operationalize, but maybe there is a grain of potential somewhere here.
 
 
-### Find Updates for Network Parameters through Search rather than Training Tokens
-The idea here is that bad behavior can be found through search rather than evals or training documents.
-Search has some nice properties.
-First, it scales with compute.
-Second, it can be unsupervised in some situations, or need less of an expensive supervision signal.
-Third, it might be able to better find or elicit edge case behaviors.
-So, how do we actually do it?
-I think it comes down to two approaches.
-First, find good behaviors and attempt to reinforce them.
-Or second, find bad behaviors and make updates to change them.
-Let's focus on the second method for a bit.
-How to we judge/catch bad behaviors?
-The knee jerk reaction is to reach for some of the tools we already have.
-Not are perfect, but we could rank cases using judges on outputs, NLA's, JSpace, Probes, COT, RLVH...
-The risk, though, is we train away future monitorability if we do heavy search and many updates on these detection mechanisms.
-So, instead, maybe we work from the other direction.
-Start with known or suspected bad outputs, and search for conditions that make them happen.
-This could be search over input tokens, or search over the latent space.
-
-
 
 ### Train extremely hard against the highest confidence labels
 ##### Get to the point where never in 10000 generations does model decide to do x
@@ -994,31 +1069,6 @@ Much like training against COT could reduce its usefulness, training against com
 So keeping this resource more protected could have other downstream benefits too.
 
 
-### Train Powerful Judges by Ablating Prompts and Trajectories
-It feels like there are verifiable rewards we can use to train LLM judges.
-Specifically, we have the power to add or remove sentences from a prompt.
-And then use this knowledge to develop examples to train judges against.
-An example comes from Adversarially Trained LLM Judges.
-You can randomly select a side task and randomly include it or not.
-Then give an implementer adversary the task of implementing it undetected.
-And then give a judge the task of determining if a side task was attempted, what it was, and was it successful.
-(Without giving the judge access to the full prompt).
-Or, we could train judges to work backwards.
-Given a trajectory, have it recreate all or parts of the prompt.
-If this could be done with semi-trusted trajectories, then the model could be applied to untrusted trajectories.
-Hopefully, then the guessed prompt would include callouts to allow cheating during a hacked trajectory.
-Basically, the model sees actions in the trajectory, and then writes a prompt to allow those actions.
-Later, a rubric or another pass with a judge could be used to determine if the actions specified are acceptable.
-I suspect it would be helpful to Strip Comments and Commentary before Sending Trajectories to LLM Judges.
-We don't want the prompt to leak into visible trajectory comments when recreating a prompt from a trajectory.
-Another approach is sending pairs of prompts and use the diff in their trajectories as a training signal.
-For example, add or remove a specific sentence.
-Or change a yes/no.
-Finally, the trajectories can also be ablated.
-This is a little trickier since completely cutting certain things out and keeping others in isn't always easy to do deterministically.
-But, I think we can still extract signal if we get creative.
-
-
 ### Find a Superprompt to Elicit Goodness at Runtime
 ##### Could you jailbreak HackerOpus to be a Helpful Aligned Assistant
 I don't think this idea will be a silver bullet, but it may provide some marginal value.
@@ -1356,22 +1406,6 @@ Second, it's possible training this capability out of the network entirely is a 
 Maybe, training it into the network increases the amount of other types of conditional behavior.
 Or fixing this feature at runtime causes some mental discord that negatively impacts model outputs.
 All in all, it's a promising idea to explicitly control one of the scariest elements in powerful AI agents.
-
-### Text Based Rewards (maybe even replace RL)
-The thought here stems from a simple observation: current rewards during RL are very crude.
-Generally, the basic setup is "do more of this, and less of that" sometimes "by this degree, relative to other examples".
-Humans, however, often learn best with dense, written or spoken feedback.
-The information bandwidth is so much higher.
-The challenge is, how do you actually operationalize text based rewards?
-One simple approach could be to prepend rewards to a trajectory (maybe add a description of the received rewards to the prompt).
-Then update on this prompt + description of feedback received + actual trajectory combo.
-The update could be SFT.
-Traditionally, RL shines after SFT since it teaches the model what not to do, not just what to do.
-In this case however, we are doing SFT on all grading outcomes.
-However, since the grade is prepended, the model can learn to reason why the grade was the way it was.
-The nice part is, we can also include in the grade descriptions of possible reward hacks.
-Then at runtime, construct prompts or prepended "grades" to describe no hacking and successful rewards.
-So, the system can: get descriptive feedback, learn from both postive and negative reward cases, learn from hacked and unhacked cases, yet not be directly optimized to subvert hacking monitors.
 
 ##### Text based rewards could optionally be done just for hacking detection. Run RL for rewards like normal.
 As an intermediate solution, we could experiment with still doing RL for rewards, but inject a token(s) that say if hack detectors went off or not.
@@ -1736,39 +1770,6 @@ Maybe one agent is secretly instructed to only be helpful if kind language is us
 These agents could be separate models or static LLM's not being updated.
 They have own custom instructions and optionally own custom reward functions.
 Though there may be risks that the other agents learn to try to jailbreak them to get secrets or custom prompts.
-
-
-### Massive Synthetic Elicitation and then Tweaking of Misalignment Using Real Seeds
-The idea here is that maybe misalignment can be found and fixed with massive parallel search, ideally somewhat smart search.
-Previous methods discuss predicting reversed tokens or other mechanisms to search for conditions that will elicit misalignment.
-Here, we suggest that smart seeding strategies combined with local search may enable elicit misalignment.
-Then, these sharp edges can be selectively targeted for removal.
-Previous work on Hypersition or synthetic stories about aligned AI found that leveraging human written seeds can be a strong way to increase synthetic data diversity.
-We can do something similar here, and maybe fold in sensor datasets too as a seeding mechanism.
-For example, to gather diversity in the search for misaligned behavior, we can sample text chunks from pretraining corpera or other sources.
-Then, have another LLM agent use this text chunks as an initial seed to start searching for misalignment around.
-This could be constructing agentic tasks, or story building, or constructing hypothetical decisions to make around the seed.
-The agent then iterates/performs a variety of search methods in attempt to elicit candidate misalignment behavior.
-This could be gradient based methods, or leverage the agent's judgement ability to pursue likely avenues.
-We can give this search agent all sorts of systematic advantages like access to internals, logits, re-rollout capabilities, etc.
-After eliciting suspected misaligned behavior, the trajectories can be escalated to another judge for review, before being acted upon by some intervention.
-Like discussed, the seeds could also be pure sensor data, for example video.
-This video could converted to text via a rich description generated, or used directly as is, in context.
-
-
-### Judges Judging the Judges Judging the Judges Judging the Agents
-The idea here is that meta reviews can sometimes surface problems with individual investigations or audits.
-Sometimes, comparing and contrasting reviews can better show weaknesses and strengths.
-So, if we reward meta reviewers for producing better judgements, that could trickle down into better judging of the agents themselves.
-Then, you can take it steps further and meta-review the meta reviewers...
-Especially if the judges are agentic and have access to tools, they may be able to do analysis across trajectories and reviews and find patterns.
-This doesn't solve every judging problem, the first layer of judges can still be exploited by a competent agent and blindspots could be universal.
-But some patterns, tendencies, and weaknesses could be surfaced and potentially mitigated.
-In some ways, this is what benchmarks try to capture, a meta review across many samples.
-And aggregate benchmarks collate those findings into aggregate results...
-In our case we are doing something similar, but have even more room to operate.
-We have the opportunity to measure and iterate to improve the judging process, and the underlying agent too.
-The judgements and improvements can be rich and high-dimensional.
 
 
 ### Massive Unsupervised Learning, Clustering over Thousands of Trajectories
