@@ -1871,3 +1871,18 @@ Maybe the agent attempting to prove misalignment is advantaged to better bias fl
 Each lawyer could be a special elicitation or even finetune to get quality arguments from each side.
 
 
+### Train for Clarity in Agent-to-Agent Comms. Then Monitor the Comms.
+The idea here is that there are a number of interventions we can do in multi-agent settings to encourage agents to clearly and thoroughly communicate with eachother.
+As a simple example, they can be forced to pick up where another agent left off.
+Optionally, we can give the agent picking up the old work only a partial context.
+So it can't easily just infer all the info it needs.
+This could encourage the first agent to carefully layout what it knows, and the game plan.
+A possible risk is that the second agent learns to better infer from limited information. 
+So, maybe we only perform updates on the first agent.
+The second agent could optionally be a weaker agent, or a static set of weights.
+This might force the first agent to be even more clear and pedantic.
+Agent-to-agent comms could be regularly rewritten by some other LLM.
+This could reduce the shorthand and encodings the agents try between eachother, especially if the rewriter is small, dumb, and static.
+COT optionally could also be rewritten be a dumb static model, potentially forcing the agent to keep its COT clear and straightforward.
+
+ 
