@@ -1886,3 +1886,46 @@ This could reduce the shorthand and encodings the agents try between eachother, 
 COT optionally could also be rewritten be a dumb static model, potentially forcing the agent to keep its COT clear and straightforward.
 
  
+### Iterative SFT on prepended feedback. Without compounding selection effects for undetected hacks.
+
+Reinforcement learning can be a powerful mechanism for eliciting and improving the capabilities of Large Language Models. However, many formulations optimize for a proxy, and gaps and errors in this feedback can lead to misaligned behavior such as reward hacking. Traditional RL also can be challenging to stabilize, and prevent outright collapse. We propose iterative rounds of SFT instead, with a number of tweaks to prevent certain failure modes known in the literature. First, we propose prepending a rich description of feedback prior to the trajectory for SFT, along the lines of [ ]. Next, we propose training on all trajectories, those that achieved award and those that did not. Also, train on both reward hacks and on clean trajectories. In this way, the model can learn from both positive and negative cases like GRPO and other algorithms do. Optionally, we also suggest providing a rich description of the capabilities and shortcomings of the grader. For example, specifically name the LLM grader and potential gaps in its grading capability. So, the model can learn to condition its responses based on both the feedback and the limitations of the feedback. Finally, we can optionally distill the conditional model into an unconditional one, if we thought the unconditional model would be safer for distribution.
+
+
+FAQ
+
+Q. Doesn’t SFT never improve beyond the best supervised example? How can you expect to hill climb and drive better performance?
+
+A. The key lies in prepending feedback and training a conditional model that can learn from both positive and negative cases. And the iterative process of doing many rounds of new rollouts + SFT. By learning from rich negative feedback, the model could theoretically go from no reward in any rollout, to achieving reward in most rollouts. By learning only from rich descriptions of reward hacks with their corresponding trajectory, the LLM could learn to model what a reward hack is, and generate rollouts without them.
+
+Q. Isn’t training a conditional model like this risky? To have these weights lying around that include a deep knowledge of reward hacking?
+
+A. Somewhat, but existing models also hack, and can be jailbroken. And the upside of developing capabilities while not aggressively optimizing for hacking like traditional RL does, could far outweigh this risk. On top of that, we could distill conditional models into unconditional ones, or use them as judges for unconditional models and never expose the conditional model to the end user. Finally, conditional models might actually be less jailbreakable. As long as control of the conditional input is secure within the model provider, the learning process may learn a more rigid map between the conditional input and expected output.
+
+Q. Won’t this learning process be inefficient relative to traditional RL?
+
+A. Maybe, maybe not. We have two massive benefits: extremely rich feedback (and rich descriptions of grader limitations), and a very stable learning process. We also share the ability to learn from both positive and negative rewards. And we have a benefit of learning from reward hacks, instead of hacks being filtered out. What we don’t have is direct gradients optimizing for reward. Though even unconditional SFT has been shown to be a powerful learning process. So with some experimentation, and leveraging the benefits of iterative unconditional SFT, there could be significant potential. Finally, there may be many cases where we’d happily pay an efficiency cost to get much more alignment at frontier capabilities.
+
+Q. Won’t undetected reward hacks still be reinforced?
+
+A. Potentially not in some sampling schemes, and potentially in a mitigatable way in others. If we don’t introduce a selection effect on the rollouts to update on, this may keep the prevalence of undetected hacks constant. Basically, by not using the hack detector iteratively to select for less hacks, we can eliminate the reinforcing of undetectable hacks. We train on all rollouts, detected hacks and not. 
+
+Q. Could the model collapse into producing only part of the output space? 
+
+A. Maybe, but maybe not. And there are multiple possible mitigations. And it may take many iterations to induce collapse. A nice part about rounds of SFT, is that individual rounds can optionally be very large. Another intervention could be to introduce a weak selection effect on measured outputs. If in sufficiently low dosage, this may mitigate any collapse while not aggressively reinforcing hacks. We could consider different directional selection mechanisms. For example, maybe we add a selection effect only for cases where the measured reward was less than the input condition asked for, or vice versa. Same with measured versus asked for level of hacking. Maybe, a kind of formula could be constructed that prescribes some selection effects to counteract other selection effects optimizing for undetectable hacks. As another possible solution, we could simply asymmetrically sample the input space and then after SFT, the output space could be better balanced. Also, we could elicit other parts of the output space in other ways, for example changes to the context and conditioning. 
+
+Q. This does nothing to disincentivize undetected hacks? They’ll still be very present in the deployed model?
+
+A. Undetectable hacks are by their very nature, undetectable. So we can’t directly measure them, or intervene just on them. However, all is not lost. First, the major benefit we have is we aren’t reinforcing them. There isn’t an iterative process that keeps downselecting for max reward (which would likely contain a higher and higher density of undetected reward hacks). Second, there are still ways to make progress on undetectable hacks. By describing the limitations of the grader, the model can contextualize the feedback it’s getting, and even update with a level of uncertainty. For example, ‘I realize Opus 5.5 didn’t call this a hack, but I have a minor suspicion that it might be, I’ll keep that in mind’. Third, more capable models can generalize better. It’s possible the model develops a deeper understanding of what hacking is and isn’t through large scale training, especially if we aren’t putting pressure that munges that understanding. 
+
+Q. Didn’t previous work on Return Conditioned Supervised Learning (Brandfonbrener et al. 2022) come to the conclusion that it lacks the stitching quality?  The policy can learn whole trajectories, but it can’t combine one trajectory with a strong start and another with a strong end? So full solutions must be in the training data?
+
+A. Their setting was an offline fixed dataset, and not an LLM generating tokens, with iterative rounds of SFT. In their case, trajectories can come to exact same states, whereas an LLM sampling with nonzero temperature will nearly always build different states even with moderate length trajectories. Also, pretraining has been shown to be able to build mixing and matching capabilities.
+
+Q. Should we keep both the original conditioning, and the measured grades before the trajectory before doing SFT? i.e. “You tried to generate: a hack with partial reward. The graded result by automated tests and Opus 5.5: hack with full reward. Your rollout was: …”
+
+A. Unsure about this. Maybe the model would learn faster if it knew both what was attempted and what was measured. Though, would there be any side effects?
+
+Q. Didn’t Anthropic just move away from some forms of inoculation since it didn’t help much? Isn’t part of your solution essentially an inoculation?
+
+A. Our solution is partially beefed up inoculation, yes. But success doesn’t rely on inoculation effects succeeding. Our main change is to train a conditional model instead of an unconditional one. Learn from both hacks and clean trajectories. And not apply the selection pressure that usually selects for undetected hacks. 
+
